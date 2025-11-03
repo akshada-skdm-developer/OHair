@@ -8,7 +8,8 @@ const ServicePage = () => {
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
   });
-  const { handleAddCart } = useCartContext();
+
+  // const { handleAddCart } = useCartContext(); // ❌ Commented out add to cart context
   const [activeTab, setActiveTab] = useState(0);
 
   const handleTabClick = (index) => {
@@ -23,20 +24,6 @@ const ServicePage = () => {
 
   return (
     <>
-      {/* <section className="all-pages-banner-main-con service-page-banner-image">
-                <div className="all-pages-banner-con">
-                    <h1>Best Salon Near Matunga</h1>
-                    <h2>
-                        <span>Our</span> Service
-                    </h2>
-                    <div className="all-page-banner-pagination-main-con">
-                        <h3>Home</h3>
-                        <MdOutlineKeyboardDoubleArrowRight />
-                        <h4>Our Service</h4>
-                    </div>
-                </div>
-            </section> */}
-
       <OtherBanner />
 
       <section className="service-page-section-1">
@@ -62,6 +49,7 @@ const ServicePage = () => {
                 ))}
               </div>
             </div>
+
             <div className="service-page-section-tabs-details-main-con">
               {ServiceData.map((elem, index) => (
                 <div
@@ -72,6 +60,7 @@ const ServicePage = () => {
                   <h5 className="service-page-main-service-head">
                     {elem.serviceMain}
                   </h5>
+
                   <div className="service-page-section-tabs-details-main-con-body-card-con">
                     <div className="row">
                       {elem?.subService?.map((subElem, subIndex) => (
@@ -85,25 +74,23 @@ const ServicePage = () => {
                                 />
                               </div>
                             </div>
+
                             <div className="service-page-section-card-details-con">
                               <div className="service-page-section-card-head-name">
                                 <h2>{subElem.subServiceName}</h2>
                                 <span className="price-dots"></span>
                                 <h3>{subElem.subServicePrice} ₹</h3>
                               </div>
-                              {/* <p>
-                                                                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                                                                Perspiciatis quaerat incidunt molestias odit libero
-                                                                tenetur beatae saepe pariatur, consectetur totam!
-                                                            </p> */}
-                              <div className="service-page-section-card-btn-main-con">
+
+                              {/* ❌ Commented out Add to Cart button */}
+                              {/* <div className="service-page-section-card-btn-main-con">
                                 <button
                                   className="service-page-section-card-btn"
                                   onClick={() => handleAddCart(subElem)}
                                 >
                                   Book now
                                 </button>
-                              </div>
+                              </div> */}
                             </div>
                           </div>
                         </div>

@@ -3,7 +3,7 @@ import "../Css/CategoryPage.css";
 import "../Css/ServicePage.css";
 import OtherBanner from "../Component/Home/OtherBanner";
 import Accordion from "react-bootstrap/Accordion";
-import { FiPlus } from "react-icons/fi";
+// import { FiPlus } from "react-icons/fi";
 import notData from "../Images/notfound.png";
 import { getToken } from "../services/localStorageServices";
 import { useState } from "react";
@@ -111,21 +111,21 @@ const CategoryPage = () => {
                                                 <span className="price-dots"></span>
                                                 <div
                                                   className="service-page-section-card-btn-main-con"
-                                                  onClick={() =>
-                                                    handleAddCart(serviceData)
-                                                  }
+                                                  // onClick={() =>
+                                                  //   handleAddCart(serviceData)
+                                                  // }
                                                 >
                                                   <h3>
                                                     ₹ {serviceData?.price}
                                                   </h3>
-                                                  <div
+                                                  {/* <div
                                                     style={{
                                                       cursor: "pointer",
                                                     }}
                                                     className="service-page-section-card-btn-icons"
                                                   >
                                                     <FiPlus />
-                                                  </div>
+                                                  </div> */}
                                                 </div>
                                               </div>
                                             )

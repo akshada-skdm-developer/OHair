@@ -2,7 +2,7 @@ import PayOrderOrder from "../Component/Appointment/PayOrder";
 import "../Css/CheckOutPage.css";
 import OrderDeatils from "../Component/Appointment/OrderDeatils";
 import Orderlogin from "../Component/Appointment/Orderlogin";
-import BookingAppointmnet from "../Component/Appointment/BookingAppointmnet";
+import BookingAppointmnet from "../Component/Appointment/BookingAppointment";
 import OtherBanner from "../Component/Home/OtherBanner";
 import { useState } from "react";
 import dayjs from "dayjs";

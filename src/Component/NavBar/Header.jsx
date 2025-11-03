@@ -1,17 +1,14 @@
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Button,
   Drawer,
   Space,
-  Badge,
   Divider,
-  Empty,
   Dropdown,
   ConfigProvider,
 } from "antd";
-import { RxCross2, RxHamburgerMenu } from "react-icons/rx";
+import { RxHamburgerMenu } from "react-icons/rx";
 import "../NavBar/Header.css";
-import "../../Css/AddtoCart.css";
 import logo from "../../Images/O-hair-logo.png";
 import {
   FaAngleDown,
@@ -19,13 +16,12 @@ import {
   FaLock,
   FaPinterestP,
   FaWhatsapp,
+  FaUserCircle,
+  FaFacebookF,
 } from "react-icons/fa";
-import { FaUserCircle } from "react-icons/fa";
-import { Link, NavLink, useNavigate } from "react-router-dom";
-import { FaFacebookF } from "react-icons/fa";
 import { TiSocialInstagram } from "react-icons/ti";
-import { IoBag } from "react-icons/io5";
-import { useCartContext } from "../../context/addToCart";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { IoCall } from "react-icons/io5";
 import {
   getProfile,
   getToken,
@@ -34,19 +30,15 @@ import {
 import { useDispatch, useSelector } from "react-redux";
 import { setUserToken } from "../../features/authSlice";
 import { Avatar } from "antd";
-import { IoCall } from "react-icons/io5";
 
 const Header = () => {
-  // const {cartCount } = useCartContext();
   const [open, setOpen] = useState(false);
   const [placement, setPlacement] = useState("left");
   const { access_token } = getToken();
   const dispatch = useDispatch();
   const { token } = useSelector((state) => state.auth);
-  const { cartValue, setCartCount, setCartValue } = useCartContext();
   const { profile } = getProfile();
   const [getCat, setGetCat] = useState([]);
-
   const navigate = useNavigate();
 
   const logoutHandle = () => {
@@ -96,34 +88,9 @@ const Header = () => {
     },
   ];
 
-  const showDrawer = () => {
-    setOpen(true);
-  };
+  const showDrawer = () => setOpen(true);
+  const onClose = () => setOpen(false);
 
-  const onClose = () => {
-    setOpen(false);
-  };
-  const [opens, setOpens] = useState(false);
-  const showDrawers = () => {
-    setOpens(true);
-  };
-  const onCloses = () => {
-    setOpens(false);
-  };
-  const [visible, setVisible] = useState(false);
-
-  const removeCartData = (index) => {
-    setCartValue((prevData) => {
-      const updatedData = prevData.filter((_, i) => i !== index);
-      addtoLocatStorage(updatedData);
-      setCartCount(updatedData?.length);
-      return updatedData;
-    });
-  };
-  const addtoLocatStorage = (data) => {
-    localStorage.setItem("cart", JSON.stringify(data));
-  };
-  // const getCategory
   useEffect(() => {
     setGetCat(JSON.parse(localStorage.getItem("category")));
   }, []);
@@ -132,19 +99,13 @@ const Header = () => {
     dispatch(setUserToken({ token: access_token }));
   }, [access_token, dispatch]);
 
-  const calculateSubtotal = () => {
-    return cartValue.reduce((acc, current) => {
-      return acc + Number(current.price); // Accumulate subServicePrice values
-    }, 0);
-  };
-
   return (
     <>
       <div className="outter-navbar">
         <div className="container navbar-main-container">
           <div>
             <Space>
-              <Button className="header-drawer" type="" onClick={showDrawer}>
+              <Button className="header-drawer" onClick={showDrawer}>
                 <RxHamburgerMenu />
               </Button>
               <Drawer
@@ -153,7 +114,6 @@ const Header = () => {
                 width={500}
                 onClose={onClose}
                 open={open}
-                // bodyStyle={{ backgroundColor: "#f0f0f0" }} // Change to your desired color
               >
                 {!profile ? (
                   <>
@@ -198,11 +158,6 @@ const Header = () => {
 
                 <div className="d-flex navbar-product-category">
                   <div>
-                    {/* <div className="navbar-product-category-head-main-con phone-view-navbar-items-display">
-                      <Link to='/dashboard' onClick={onClose}>
-                        DashBoard
-                      </Link>
-                    </div> */}
                     <div className="navbar-product-category-head-main-con">
                       <Link to="/" onClick={onClose}>
                         Home
@@ -233,13 +188,9 @@ const Header = () => {
                         Contact us
                       </Link>
                     </div>
-                    {/* <div className="navbar-product-category-head-main-con phone-view-navbar-items-display">
-                      <Link to='/profile' onClick={onClose}>
-                        Profile
-                      </Link>
-                    </div> */}
                   </div>
                 </div>
+
                 <div className="navbar-social-media">
                   <div className="navbar-social-media-inner-div">
                     <div>
@@ -278,20 +229,20 @@ const Header = () => {
               </Drawer>
             </Space>
           </div>
+
+          {/* ===== Logo ===== */}
           <div className="nav-logo-div">
             <Link to="/">
-              <img src={logo} />
+              <img src={logo} alt="Logo" />
             </Link>
           </div>
+
+          {/* ===== Right side (User only — Cart Hidden) ===== */}
           <div className="navbar-right-main">
             <div className="navbar-right-main-con">
               {token ? (
                 <div>
-                  <Dropdown
-                    menu={{
-                      items,
-                    }}
-                  >
+                  <Dropdown menu={{ items }}>
                     <Button type="text">
                       <FaUserCircle size={24} />
                       &nbsp;{profile.first_name}&nbsp;
@@ -300,15 +251,7 @@ const Header = () => {
                   </Dropdown>
                 </div>
               ) : (
-                <ConfigProvider
-                  theme={{
-                    components: {
-                      Button: {
-                        /* here is your component tokens */
-                      },
-                    },
-                  }}
-                >
+                <ConfigProvider>
                   <NavLink
                     to="/account/sign-in"
                     className="header-login-register-on-hover"
@@ -320,71 +263,18 @@ const Header = () => {
                 </ConfigProvider>
               )}
             </div>
-            <div className="navbar-addTo-cart-icon">
+
+            {/* ❌ Cart icon removed here */}
+            {/* <div className="navbar-addTo-cart-icon">
               <Badge count={cartValue?.length} showZero>
-                <IoBag
-                  style={{ fontSize: "26px", color: "#025739" }}
-                  onClick={showDrawers}
-                />
+                <IoBag style={{ fontSize: "26px", color: "#025739" }} onClick={showDrawers} />
               </Badge>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
 
-      <Drawer
-        title="Shopping Cart"
-        placement="right"
-        onClose={onCloses}
-        open={opens}
-      >
-        <div className="Product-addedCart-Side-Bar">
-          {cartValue?.length !== 0 ? (
-            <>
-              {cartValue?.map((v, i) => (
-                <div className="Product-addedCart-Side-details">
-                  {/* <div className="Product-addedCart-Image-con">
-                    <div className="Product-addedCart-Image">
-                      <img src={v.subServiceImage} alt="" />
-                    </div>
-                  </div> */}
-                  <div className="Product-details-addedCart-price-name-main-con">
-                    <div className="Product-details-addedCart-price-name">
-                      <h2>{v.name}</h2>
-                      <h3>
-                        <span>Price : </span>
-                        {v.price} ₹
-                      </h3>
-                    </div>
-                  </div>
-                  <div className="Product-details-addedCart-cancel-btn">
-                    <div
-                      className="Product-details-addedCart-cancel-btn-con"
-                      onClick={() => removeCartData(i)}
-                    >
-                      <RxCross2 />
-                    </div>
-                  </div>
-                </div>
-              ))}
-              <Divider />
-              <div className="shopping-cart-subtotal">
-                <label>Subtotal</label>
-                <label>
-                  <label>₹ {calculateSubtotal()}</label>
-                </label>
-              </div>
-              <div className="Product-details-Addedcart-btn-ViewCart">
-                <Link to="/appointment">
-                  <button onClick={onCloses}>CheckOut</button>
-                </Link>
-              </div>
-            </>
-          ) : (
-            <Empty description="Your cart is empty" />
-          )}
-        </div>
-      </Drawer>
+      {/* ❌ Entire Cart Drawer Removed */}
     </>
   );
 };

@@ -7,7 +7,6 @@ import icons03 from "../Images/banner/icons03.png";
 import section2image from "../Images/banner/about02.png";
 import { useLayoutEffect } from "react";
 import OtherBanner from "../Component/Home/OtherBanner";
-import BookingAppointmnet from "../Component/Appointment/BookingAppointmnet"
 const AboutPage = () => {
   useLayoutEffect(() => {
     window.scrollTo(0, 0);
@@ -26,7 +25,6 @@ const AboutPage = () => {
             </section> */}
 
       <OtherBanner title={"About Us"} />
-      <BookingAppointmnet/>
 
       <section className="vs-about-wrapper-about-page space-top space-negative-bottom">
         <div className="container">

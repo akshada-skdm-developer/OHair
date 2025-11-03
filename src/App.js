@@ -14,6 +14,8 @@ import PrivacyPolicy from "./Pages/PrivacyPolicy";
 import TermsConditions from "./Pages/TermsConditions";
 import ForgotPassword from "./Component/account/ForgotPassword";
 import BookingHistory from "./Component/Profile/BookingHistory";
+import BookingAppointment from "./Component/Appointment/BookingAppointment";
+
 import ProfileMain from "./Component/Profile/ProfileMain";
 import CategoryPage from "./Pages/CategoryPage";
 import ResetPassord from "./Component/account/ResetPassord";
@@ -89,6 +91,10 @@ function App() {
           <Route path="/account/forgot-password" element={<ForgotPassword />} />
           <Route path="/account/reset-password" element={<ResetPassord />} />
           <Route path="/booking-history" element={<BookingHistory />} />
+                           <Route path="/booking-appointment" element={<BookingAppointment />} />
+
+
+
           <Route
             path="/profile-details"
             element={

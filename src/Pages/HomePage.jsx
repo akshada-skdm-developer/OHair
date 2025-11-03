@@ -4,6 +4,7 @@ import Category from "../Component/Home/Category";
 import About from "../Component/Home/About";
 // import HomePlan from "../Component/Home/HomePlan";
 import NewBanner from "../Component/Home/NewBanner";
+
 import TimeTableComp from "../Component/TimeTableComp";
 
 const HomePage = () => {
@@ -14,6 +15,7 @@ const HomePage = () => {
     <>
       {/* <HomeBanner/> */}
       <NewBanner />
+     
       {/* <HomeBannerSecond /> */}
       <Category />
       <About />

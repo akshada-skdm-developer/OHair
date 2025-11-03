@@ -1,6 +1,9 @@
 import React from "react";
+import { Link } from "react-router-dom";
+
 import "../../Css/Home/NewBanner.css";
 // import bannerimage01 from "../../Images/banner/banner_image.png";
+
 import bannerimage01 from "../../Images/bannerImage.png";
 import { useNavigate } from "react-router-dom";
 const NewBanner = () => {
@@ -27,6 +30,20 @@ const NewBanner = () => {
                     <button onClick={() => navigate("/service")}>
                       Our Services
                     </button>
+                    <Link to="/booking-appointment">
+                      {" "}
+                      <button
+                        
+                        style={{
+                          backgroundColor: "#025739",
+                          color: "#fff",
+                          border: "none",
+                          marginleft: "10px",
+                        }}
+                      >
+                        Book an Appointment
+                      </button>
+                    </Link>
                   </div>
                 </div>
               </div>
